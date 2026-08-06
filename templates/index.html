@@ -3,214 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Resume Builder</title>
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#2563eb',
-                        'primary-foreground': '#ffffff',
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Custom Styles -->
+
+    <title>Resume Builder</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="bg-gray-50 min-h-screen">
 
-    <!-- Header -->
-    <header class="bg-white border-b sticky top-0 z-50 no-print">
-        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <div class="bg-blue-600 text-white p-2 rounded-lg">
-                    <i data-lucide="file-text" class="w-5 h-5"></i>
-                </div>
-                <h1 class="text-xl font-bold tracking-tight text-gray-900"> Resume Builder</h1>
-            </div>
-            <div class="flex items-center gap-2">
-                <button id="btn-share" class="flex items-center gap-2 px-3 py-2 text-sm font-medium border rounded-md hover:bg-gray-100 transition">
-                    <i data-lucide="share-2" class="w-4 h-4"></i>
-                    Share
-                </button>
-                <button id="btn-print" class="flex items-center gap-2 px-3 py-2 text-sm font-medium bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
-                    Download PDF
-                </button>
-            </div>
-        </div>
-    </header>
+<body>
 
-    <main class="container mx-auto px-4 py-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            
-            <!-- Editor Column -->
-            <div class="space-y-6 no-print h-[calc(100vh-8rem)] overflow-y-auto pr-4 pb-20 scrollbar-thin">
-                <div class="prose prose-sm max-w-none mb-6">
-                    <h2 class="text-2xl font-semibold text-gray-900">Build Your Resume</h2>
-                    <p class="text-gray-500">Fill out the details below. The preview on the right updates in real-time.</p>
-                </div>
+<header class="topbar">
+    <div>
+        <h1>Resume Builder</h1>
+        <p>Create a professional ATS-friendly resume</p>
+    </div>
 
-                <!-- Form Container -->
-                <div class="space-y-6">
-                    
-                    <!-- Personal Details Card -->
-                    <div class="bg-white rounded-xl border shadow-sm">
-                        <div class="p-6 border-b flex items-center justify-between">
-                            <div>
-                                <h3 class="font-semibold text-lg">Personal Details</h3>
-                                <p class="text-sm text-gray-500">Start with your basic contact information</p>
-                            </div>
-                            <div class="flex gap-2">
-                                <button id="btn-demo" class="flex items-center gap-2 px-3 py-1.5 text-xs font-medium border rounded hover:bg-gray-50">
-                                    <i data-lucide="sparkles" class="w-3 h-3"></i> Demo
-                                </button>
-                                <button id="btn-reset" class="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-gray-500 hover:bg-gray-50 rounded">
-                                    <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="p-6 space-y-4">
-                            <div class="space-y-2">
-                                <label class="text-sm font-medium">Full Name</label>
-                                <input type="text" id="input-name" placeholder="e.g. Alex Morgan" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="space-y-2">
-                                    <label class="text-sm font-medium">Email</label>
-                                    <input type="email" id="input-email" placeholder="e.g. alex@example.com" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                </div>
-                                <div class="space-y-2">
-                                    <label class="text-sm font-medium">Phone</label>
-                                    <input type="text" id="input-phone" placeholder="e.g. (555) 123-4567" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <button id="downloadBtn">
+        Download PDF
+    </button>
+</header>
 
-                    <!-- Professional Profile -->
-                    <div class="bg-white rounded-xl border shadow-sm">
-                        <div class="p-6 border-b">
-                            <h3 class="font-semibold text-lg">Professional Profile</h3>
-                            <p class="text-sm text-gray-500">Highlight your career goals and achievements</p>
-                        </div>
-                        <div class="p-6">
-                            <div class="space-y-2">
-                                <label class="text-sm font-medium">Professional Summary</label>
-                                <textarea id="input-summary" rows="4" placeholder="Briefly describe your professional background..." class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                            </div>
-                        </div>
-                    </div>
 
-                    <!-- Experience & Skills -->
-                    <div class="bg-white rounded-xl border shadow-sm">
-                        <div class="p-6 border-b">
-                            <h3 class="font-semibold text-lg">Experience & Skills</h3>
-                            <p class="text-sm text-gray-500">Detail your work history and capabilities</p>
-                        </div>
-                        <div class="p-6 space-y-6">
-                            <div class="space-y-2">
-                                <label class="text-sm font-medium">Work Experience</label>
-                                <textarea id="input-experience" rows="6" placeholder="List your relevant work experience..." class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                            </div>
-                            
-                            <div class="h-px bg-gray-200"></div>
+<main class="container">
 
-                            <div class="space-y-2">
-                                <label class="text-sm font-medium">Education</label>
-                                <textarea id="input-education" rows="4" placeholder="List your educational background..." class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                            </div>
 
-                            <div class="h-px bg-gray-200"></div>
+<!-- FORM SECTION -->
 
-                            <div class="space-y-2">
-                                <label class="text-sm font-medium">Skills</label>
-                                <textarea id="input-skills" rows="4" placeholder="List your technical and soft skills..." class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                            </div>
-                        </div>
-                    </div>
+<section class="editor">
 
-                </div>
-            </div>
+<h2>Resume Details</h2>
 
-            <!-- Preview Column -->
-            <div class="lg:sticky lg:top-24 h-fit print-only">
-                <div class="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200 print-shadow-none print:border-none">
-                    <div class="bg-gray-100 px-4 py-2 border-b text-xs font-medium text-gray-500 flex justify-between items-center no-print">
-                        <span>Live Preview (A4)</span>
-                        <span>Auto-saving...</span>
-                    </div>
-                    
-                    <!-- Resume A4 Container -->
-                    <div class="overflow-auto max-h-[calc(100vh-12rem)] print:max-h-none print:overflow-visible bg-white">
-                        <div class="w-full h-full min-h-[297mm] p-[20mm] mx-auto text-black print-container">
-                            
-                            <!-- Resume Header -->
-                            <header class="text-center border-b-2 border-gray-800 pb-6 mb-6">
-                                <h1 id="preview-name" class="text-4xl font-serif font-bold mb-2 uppercase tracking-wide text-gray-900">
-                                    Your Name
-                                </h1>
-                                <div class="flex justify-center gap-4 text-sm text-gray-600 font-medium">
-                                    <span id="preview-email" style="display: none;"></span>
-                                    <span id="preview-contact-separator" style="display: none;">•</span>
-                                    <span id="preview-phone" style="display: none;"></span>
-                                </div>
-                            </header>
 
-                            <div class="space-y-6">
-                                <!-- Summary Section -->
-                                <section id="preview-summary-section" style="display: none;">
-                                    <h2 class="text-lg font-bold uppercase tracking-wider border-b border-gray-300 mb-3 text-gray-800">
-                                        Professional Summary
-                                    </h2>
-                                    <p id="preview-summary" class="text-sm leading-relaxed text-gray-700 whitespace-pre-wrap"></p>
-                                </section>
+<div class="card">
 
-                                <!-- Experience Section -->
-                                <section id="preview-experience-section" style="display: none;">
-                                    <h2 class="text-lg font-bold uppercase tracking-wider border-b border-gray-300 mb-3 text-gray-800">
-                                        Experience
-                                    </h2>
-                                    <div id="preview-experience" class="text-sm leading-relaxed text-gray-700 whitespace-pre-wrap"></div>
-                                </section>
+<h3>Personal Information</h3>
 
-                                <!-- Education Section -->
-                                <section id="preview-education-section" style="display: none;">
-                                    <h2 class="text-lg font-bold uppercase tracking-wider border-b border-gray-300 mb-3 text-gray-800">
-                                        Education
-                                    </h2>
-                                    <div id="preview-education" class="text-sm leading-relaxed text-gray-700 whitespace-pre-wrap"></div>
-                                </section>
+<input id="name" placeholder="Full Name">
 
-                                <!-- Skills Section -->
-                                <section id="preview-skills-section" style="display: none;">
-                                    <h2 class="text-lg font-bold uppercase tracking-wider border-b border-gray-300 mb-3 text-gray-800">
-                                        Skills
-                                    </h2>
-                                    <div id="preview-skills" class="text-sm leading-relaxed text-gray-700 whitespace-pre-wrap"></div>
-                                </section>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<div class="row">
+<input id="email" placeholder="Email">
+<input id="phone" placeholder="Phone">
+</div>
 
-        </div>
-    </main>
+<div class="row">
+<input id="linkedin" placeholder="LinkedIn">
+<input id="github" placeholder="GitHub">
+</div>
 
-    <!-- Initialize Icons -->
-    <script>
-        lucide.createIcons();
-    </script>
-    <!-- Logic Script -->
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</div>
+
+
+
+<div class="card">
+
+<h3>Professional Summary</h3>
+
+<textarea id="summary"
+placeholder="Write a short professional summary"></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Education</h3>
+
+<textarea id="education"
+placeholder="Degree, college, year"></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Experience</h3>
+
+<textarea id="experience"
+placeholder="Company, role, responsibilities"></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Projects</h3>
+
+<textarea id="projects"
+placeholder="Project name and description"></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Skills</h3>
+
+<textarea id="skills"
+placeholder="Python, Java, SQL, HTML, CSS..."></textarea>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Certifications</h3>
+
+<textarea id="certifications"
+placeholder="Certificates and achievements"></textarea>
+
+</div>
+
+
+<button id="resetBtn" class="reset">
+Reset
+</button>
+
+
+</section>
+
+
+
+
+
+<!-- PREVIEW SECTION -->
+
+<section class="preview-area">
+
+<div class="resume" id="resume">
+
+
+<h1 id="previewName">
+Your Name
+</h1>
+
+
+<p id="previewContact">
+email@example.com | Phone
+</p>
+
+
+<hr>
+
+
+
+<div class="section">
+
+<h2>SUMMARY</h2>
+<p id="previewSummary">
+Your professional summary will appear here.
+</p>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>EDUCATION</h2>
+<p id="previewEducation"></p>
+
+</div>
+
+
+
+
+<div class="section">
+
+<h2>EXPERIENCE</h2>
+<p id="previewExperience"></p>
+
+</div>
+
+
+
+
+<div class="section">
+
+<h2>PROJECTS</h2>
+<p id="previewProjects"></p>
+
+</div>
+
+
+
+
+<div class="section">
+
+<h2>SKILLS</h2>
+<p id="previewSkills"></p>
+
+</div>
+
+
+
+
+<div class="section">
+
+<h2>CERTIFICATIONS</h2>
+<p id="previewCertifications"></p>
+
+</div>
+
+
+
+</div>
+
+</section>
+
+
+
+</main>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
 </body>
 </html>
-
-
