@@ -1,225 +1,800 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <title>Resume Builder</title>
+    <title>ResumeCraft — Professional Resume Builder</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: "#172033",
+                        slate: "#64748b",
+                        accent: "#475569",
+                        soft: "#f8fafc"
+                    }
+                }
+            }
+        };
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
 </head>
 
 <body>
 
-<header class="topbar">
-    <div>
-        <h1>Resume Builder</h1>
-        <p>Create a professional ATS-friendly resume</p>
+<header class="app-header">
+
+    <div class="nav-container">
+
+        <div class="brand">
+
+            <div class="logo-box">
+                <i
+                    data-lucide="file-text"
+                    class="w-5 h-5"
+                ></i>
+            </div>
+
+            <div>
+                <h1>ResumeCraft</h1>
+                <p>Professional Resume Builder</p>
+            </div>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <button
+                id="btn-share"
+                class="secondary-btn"
+                type="button"
+            >
+                <i
+                    data-lucide="share-2"
+                    class="w-4 h-4"
+                ></i>
+                Share
+            </button>
+
+            <button
+                id="btn-print"
+                class="primary-btn"
+                type="button"
+            >
+                <i
+                    data-lucide="download"
+                    class="w-4 h-4"
+                ></i>
+                Download PDF
+            </button>
+
+        </div>
+
     </div>
 
-    <button id="downloadBtn">
-        Download PDF
-    </button>
 </header>
 
 
-<main class="container">
+<main class="app-container">
 
+    <div class="workspace">
 
-<!-- FORM SECTION -->
+        <!-- =================================================
+             EDITOR
+        ================================================== -->
 
-<section class="editor">
+        <aside class="editor-column">
 
-<h2>Resume Details</h2>
+            <div class="page-intro">
 
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    Resume Editor
+                </div>
 
-<div class="card">
+                <h2>Build your resume</h2>
 
-<h3>Personal Information</h3>
+                <p>
+                    Add your information and watch your professional
+                    resume update instantly.
+                </p>
 
-<input id="name" placeholder="Full Name">
+            </div>
 
-<div class="row">
-<input id="email" placeholder="Email">
-<input id="phone" placeholder="Phone">
-</div>
 
-<div class="row">
-<input id="linkedin" placeholder="LinkedIn">
-<input id="github" placeholder="GitHub">
-</div>
+            <!-- TEMPLATE -->
 
-</div>
+            <section class="form-card">
 
+                <div class="form-card-header">
 
+                    <div class="section-icon">
+                        <i
+                            data-lucide="palette"
+                            class="w-4 h-4"
+                        ></i>
+                    </div>
 
-<div class="card">
+                    <div>
+                        <h3>Resume Template</h3>
+                        <p>Choose the look that fits you</p>
+                    </div>
 
-<h3>Professional Summary</h3>
+                </div>
 
-<textarea id="summary"
-placeholder="Write a short professional summary"></textarea>
 
-</div>
+                <div class="form-card-body">
 
+                    <div class="template-grid">
 
+                        <button
+                            type="button"
+                            class="template-option active"
+                            data-template="corporate"
+                        >
 
-<div class="card">
+                            <span class="template-preview corporate-mini">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
 
-<h3>Education</h3>
+                            <strong>Corporate</strong>
+                            <small>Professional & ATS-friendly</small>
 
-<textarea id="education"
-placeholder="Degree, college, year"></textarea>
+                        </button>
 
-</div>
 
+                        <button
+                            type="button"
+                            class="template-option"
+                            data-template="modern"
+                        >
 
+                            <span class="template-preview modern-mini">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
 
-<div class="card">
+                            <strong>Modern Tech</strong>
+                            <small>Clean & contemporary</small>
 
-<h3>Experience</h3>
+                        </button>
 
-<textarea id="experience"
-placeholder="Company, role, responsibilities"></textarea>
 
-</div>
+                        <button
+                            type="button"
+                            class="template-option"
+                            data-template="classic"
+                        >
 
+                            <span class="template-preview classic-mini">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
 
+                            <strong>Classic</strong>
+                            <small>Traditional & elegant</small>
 
-<div class="card">
+                        </button>
 
-<h3>Projects</h3>
+                    </div>
 
-<textarea id="projects"
-placeholder="Project name and description"></textarea>
+                </div>
 
-</div>
+            </section>
 
 
+            <!-- PERSONAL -->
 
-<div class="card">
+            <section class="form-card">
 
-<h3>Skills</h3>
+                <div class="form-card-header">
 
-<textarea id="skills"
-placeholder="Python, Java, SQL, HTML, CSS..."></textarea>
+                    <div class="section-icon">
+                        <i
+                            data-lucide="user-round"
+                            class="w-4 h-4"
+                        ></i>
+                    </div>
 
-</div>
+                    <div>
+                        <h3>Personal Information</h3>
+                        <p>Your name and contact details</p>
+                    </div>
 
+                    <button
+                        id="btn-reset"
+                        class="icon-btn"
+                        title="Clear resume"
+                        type="button"
+                    >
+                        <i
+                            data-lucide="rotate-ccw"
+                            class="w-4 h-4"
+                        ></i>
+                    </button>
 
+                </div>
 
-<div class="card">
 
-<h3>Certifications</h3>
+                <div class="form-card-body">
 
-<textarea id="certifications"
-placeholder="Certificates and achievements"></textarea>
+                    <div class="field">
+                        <label for="input-name">Full Name</label>
 
-</div>
+                        <input
+                            id="input-name"
+                            type="text"
+                            placeholder="e.g. Ayushi Singh"
+                            autocomplete="name"
+                        >
+                    </div>
 
 
-<button id="resetBtn" class="reset">
-Reset
-</button>
+                    <div class="form-grid">
 
+                        <div class="field">
+                            <label for="input-email">Email</label>
 
-</section>
+                            <input
+                                id="input-email"
+                                type="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                            >
+                        </div>
 
+                        <div class="field">
+                            <label for="input-phone">Phone</label>
 
+                            <input
+                                id="input-phone"
+                                type="text"
+                                placeholder="+91 98765 43210"
+                                autocomplete="tel"
+                            >
+                        </div>
 
+                    </div>
 
 
-<!-- PREVIEW SECTION -->
+                    <div class="form-grid">
 
-<section class="preview-area">
+                        <div class="field">
+                            <label for="input-linkedin">LinkedIn</label>
 
-<div class="resume" id="resume">
+                            <input
+                                id="input-linkedin"
+                                type="text"
+                                placeholder="linkedin.com/in/yourname"
+                            >
+                        </div>
 
+                        <div class="field">
+                            <label for="input-github">GitHub</label>
 
-<h1 id="previewName">
-Your Name
-</h1>
+                            <input
+                                id="input-github"
+                                type="text"
+                                placeholder="github.com/username"
+                            >
+                        </div>
 
+                    </div>
 
-<p id="previewContact">
-email@example.com | Phone
-</p>
+                </div>
 
+            </section>
 
-<hr>
 
+            <!-- SUMMARY -->
 
+            <section class="form-card">
 
-<div class="section">
+                <div class="form-card-header">
 
-<h2>SUMMARY</h2>
-<p id="previewSummary">
-Your professional summary will appear here.
-</p>
+                    <div class="section-icon">
+                        <i
+                            data-lucide="target"
+                            class="w-4 h-4"
+                        ></i>
+                    </div>
 
-</div>
+                    <div>
+                        <h3>Professional Summary</h3>
+                        <p>A concise introduction about you</p>
+                    </div>
 
+                </div>
 
 
-<div class="section">
+                <div class="form-card-body">
 
-<h2>EDUCATION</h2>
-<p id="previewEducation"></p>
+                    <div class="field">
 
-</div>
+                        <label for="input-summary">
+                            Professional Summary
+                        </label>
 
+                        <textarea
+                            id="input-summary"
+                            rows="5"
+                            placeholder="Write 2–4 sentences describing your background, strongest skills and career goals..."
+                        ></textarea>
 
+                        <span class="field-hint">
+                            Keep it concise, specific and achievement-focused.
+                        </span>
 
+                    </div>
 
-<div class="section">
+                </div>
 
-<h2>EXPERIENCE</h2>
-<p id="previewExperience"></p>
+            </section>
 
-</div>
 
+            <!-- EXPERIENCE -->
 
+            <section class="form-card">
 
+                <div class="form-card-header">
 
-<div class="section">
+                    <div class="section-icon">
+                        <i
+                            data-lucide="briefcase-business"
+                            class="w-4 h-4"
+                        ></i>
+                    </div>
 
-<h2>PROJECTS</h2>
-<p id="previewProjects"></p>
+                    <div>
+                        <h3>Experience</h3>
+                        <p>Internships, jobs and professional experience</p>
+                    </div>
 
-</div>
+                </div>
 
 
+                <div class="form-card-body">
 
+                    <div class="field">
 
-<div class="section">
+                        <label for="input-experience">
+                            Work Experience
+                        </label>
 
-<h2>SKILLS</h2>
-<p id="previewSkills"></p>
+                        <textarea
+                            id="input-experience"
+                            rows="8"
+                            placeholder="Software Developer Intern | ABC Technologies
+June 2025 - August 2025
 
-</div>
+- Developed responsive web interfaces
+- Built REST API integrations
+- Collaborated with the development team"
+                        ></textarea>
 
+                        <span class="field-hint">
+                            Start each achievement with "- " to create professional bullet points.
+                        </span>
 
+                    </div>
 
+                </div>
 
-<div class="section">
+            </section>
 
-<h2>CERTIFICATIONS</h2>
-<p id="previewCertifications"></p>
 
-</div>
+            <!-- EDUCATION -->
 
+            <section class="form-card">
 
+                <div class="form-card-header">
 
-</div>
+                    <div class="section-icon">
+                        <i
+                            data-lucide="graduation-cap"
+                            class="w-4 h-4"
+                        ></i>
+                    </div>
 
-</section>
+                    <div>
+                        <h3>Education</h3>
+                        <p>Your academic qualifications</p>
+                    </div>
 
+                </div>
 
+
+                <div class="form-card-body">
+
+                    <div class="field">
+
+                        <label for="input-education">
+                            Education
+                        </label>
+
+                        <textarea
+                            id="input-education"
+                            rows="6"
+                            placeholder="B.Tech in Computer Science and Engineering
+Institute of Technology and Management
+2023 - 2027
+
+- CGPA: 7.86
+- Relevant coursework: DSA, DBMS, Operating Systems"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROJECTS -->
+
+            <section class="form-card">
+
+                <div class="form-card-header">
+
+                    <div class="section-icon">
+                        <i
+                            data-lucide="folder-git-2"
+                            class="w-4 h-4"
+                        ></i>
+                    </div>
+
+                    <div>
+                        <h3>Projects</h3>
+                        <p>Showcase your strongest technical work</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-card-body">
+
+                    <div class="field">
+
+                        <label for="input-projects">
+                            Projects
+                        </label>
+
+                        <textarea
+                            id="input-projects"
+                            rows="8"
+                            placeholder="Smart Lost & Found Portal
+HTML, CSS, JavaScript, Node.js, Express.js, MongoDB
+
+- Built a web application for reporting lost and found items
+- Implemented authentication and claim management
+- Added item matching functionality"
+                        ></textarea>
+
+                        <span class="field-hint">
+                            Put the project name first, followed by technologies and achievements.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SKILLS -->
+
+            <section class="form-card">
+
+                <div class="form-card-header">
+
+                    <div class="section-icon">
+                        <i
+                            data-lucide="wrench"
+                            class="w-4 h-4"
+                        ></i>
+                    </div>
+
+                    <div>
+                        <h3>Skills</h3>
+                        <p>Technical and professional capabilities</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-card-body">
+
+                    <div class="field">
+
+                        <label for="input-skills">
+                            Skills
+                        </label>
+
+                        <textarea
+                            id="input-skills"
+                            rows="4"
+                            placeholder="Languages: C, C++, Java, Python
+Frontend: HTML, CSS, JavaScript
+Backend: Node.js, Express.js, Flask
+Database: SQL, MongoDB
+Tools: Git, GitHub, VS Code"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CERTIFICATIONS -->
+
+            <section class="form-card">
+
+                <div class="form-card-header">
+
+                    <div class="section-icon">
+                        <i
+                            data-lucide="award"
+                            class="w-4 h-4"
+                        ></i>
+                    </div>
+
+                    <div>
+                        <h3>Certifications</h3>
+                        <p>Courses, certificates and achievements</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-card-body">
+
+                    <div class="field">
+
+                        <label for="input-certifications">
+                            Certifications
+                        </label>
+
+                        <textarea
+                            id="input-certifications"
+                            rows="5"
+                            placeholder="Full Stack Web Development Bootcamp — GeeksforGeeks
+Samsung Innovation Campus — AI Course"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <button
+                id="btn-demo"
+                class="demo-btn"
+                type="button"
+            >
+                <i
+                    data-lucide="sparkles"
+                    class="w-4 h-4"
+                ></i>
+
+                Load Professional Demo
+            </button>
+
+        </aside>
+
+
+        <!-- =================================================
+             PREVIEW
+        ================================================== -->
+
+        <section class="preview-column">
+
+            <div class="preview-wrapper">
+
+                <div class="preview-toolbar">
+
+                    <div class="toolbar-left">
+
+                        <span class="live-dot"></span>
+
+                        <span>Live Preview</span>
+
+                    </div>
+
+                    <span>A4 • <span id="template-label">Corporate</span></span>
+
+                </div>
+
+
+                <div class="preview-scroll">
+
+                    <article
+                        id="resume-preview"
+                        class="resume-paper template-corporate"
+                    >
+
+                        <!-- HEADER -->
+
+                        <header class="resume-header">
+
+                            <h1 id="preview-name">
+                                Your Name
+                            </h1>
+
+                            <div
+                                id="preview-contact"
+                                class="resume-contact"
+                            >
+
+                                <span
+                                    id="preview-email"
+                                    class="contact-item"
+                                ></span>
+
+                                <span
+                                    id="preview-contact-separator-1"
+                                    class="contact-separator"
+                                >
+                                    •
+                                </span>
+
+                                <span
+                                    id="preview-phone"
+                                    class="contact-item"
+                                ></span>
+
+                                <span
+                                    id="preview-contact-separator-2"
+                                    class="contact-separator"
+                                >
+                                    •
+                                </span>
+
+                                <span
+                                    id="preview-linkedin"
+                                    class="contact-item"
+                                ></span>
+
+                                <span
+                                    id="preview-contact-separator-3"
+                                    class="contact-separator"
+                                >
+                                    •
+                                </span>
+
+                                <span
+                                    id="preview-github"
+                                    class="contact-item"
+                                ></span>
+
+                            </div>
+
+                        </header>
+
+
+                        <!-- SUMMARY -->
+
+                        <section
+                            id="preview-summary-section"
+                            class="resume-section"
+                        >
+
+                            <h2>Professional Summary</h2>
+
+                            <p id="preview-summary"></p>
+
+                        </section>
+
+
+                        <!-- EXPERIENCE -->
+
+                        <section
+                            id="preview-experience-section"
+                            class="resume-section"
+                        >
+
+                            <h2>Experience</h2>
+
+                            <div id="preview-experience"></div>
+
+                        </section>
+
+
+                        <!-- EDUCATION -->
+
+                        <section
+                            id="preview-education-section"
+                            class="resume-section"
+                        >
+
+                            <h2>Education</h2>
+
+                            <div id="preview-education"></div>
+
+                        </section>
+
+
+                        <!-- PROJECTS -->
+
+                        <section
+                            id="preview-projects-section"
+                            class="resume-section"
+                        >
+
+                            <h2>Projects</h2>
+
+                            <div id="preview-projects"></div>
+
+                        </section>
+
+
+                        <!-- SKILLS -->
+
+                        <section
+                            id="preview-skills-section"
+                            class="resume-section"
+                        >
+
+                            <h2>Skills</h2>
+
+                            <div id="preview-skills"></div>
+
+                        </section>
+
+
+                        <!-- CERTIFICATIONS -->
+
+                        <section
+                            id="preview-certifications-section"
+                            class="resume-section"
+                        >
+
+                            <h2>Certifications</h2>
+
+                            <div id="preview-certifications"></div>
+
+                        </section>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
 
 </main>
 
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<script>
+    lucide.createIcons();
+</script>
 
 </body>
 </html>
